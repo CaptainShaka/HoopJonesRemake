@@ -1,0 +1,6 @@
+{
+	"source": "en.lproj/Localizable.strings",
+	"path": ["ABOUT_MEGATOUCH"],
+	"tidy": true,
+	"note": "Help & Options > About Megatouch. tidy drops the blank lines it ends with."
+}

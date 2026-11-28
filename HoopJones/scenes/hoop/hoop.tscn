@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/animations/hoop_frames.tres" id="1_frames"]
+[ext_resource type="Script" path="res://scenes/hoop/hoop.gd" id="2_script"]
+[ext_resource type="SpriteFrames" path="res://assets/animations/lightbk_frames.tres" id="3_light"]
+[ext_resource type="SpriteFrames" path="res://assets/animations/ballov_frames.tres" id="4_ballov"]
+[ext_resource type="PackedScene" path="res://scenes/points_popup/points_popup.tscn" id="5_popup"]
+
+[node name="Hoop" type="AnimatedSprite2D"]
+sprite_frames = ExtResource("1_frames")
+animation = &"round1"
+offset = Vector2(0, 73.5)
+script = ExtResource("2_script")
+popup_scene = ExtResource("5_popup")
+
+[node name="LightBoard" type="AnimatedSprite2D" parent="."]
+visible = false
+sprite_frames = ExtResource("3_light")
+animation = &"round1"
+centered = false
+
+[node name="BallOver" type="AnimatedSprite2D" parent="."]
+visible = false
+sprite_frames = ExtResource("4_ballov")
+animation = &"round1"
+centered = false

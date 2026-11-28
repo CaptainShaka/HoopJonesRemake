@@ -1,0 +1,12 @@
+{
+	"source": "Default.png",
+	"premultiply": false,
+	"rotate": "counterclockwise",
+	"erase": {
+		"x": 278,
+		"y": 187,
+		"w": 125,
+		"h": 28
+	},
+	"note": "The launch image without its LOADING... text, behind TAP TO START."
+}

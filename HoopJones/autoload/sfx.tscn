@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://autoload/sfx.gd" id="1_script"]
+
+[node name="Sfx" type="Node"]
+script = ExtResource("1_script")
+sounds = Dictionary[StringName, String]({&"tick": "res://assets/audio/sfx/time_low.hjsnd", &"buzzer": "res://assets/audio/sfx/buzz1.hjsnd", &"whistle": "res://assets/audio/sfx/whistle.hjsnd", &"swish": "res://assets/audio/sfx/swish1.hjsnd", &"rim_in": "res://assets/audio/sfx/rimin1.hjsnd", &"rim_out_1": "res://assets/audio/sfx/rimout1.hjsnd", &"rim_out_2": "res://assets/audio/sfx/rimout2.hjsnd", &"lightning": "res://assets/audio/sfx/lightng1.hjsnd", &"end_round": "res://assets/audio/sfx/endrnd.hjsnd", &"cheers": "res://assets/audio/sfx/cheers.hjsnd", &"win": "res://assets/audio/sfx/bbwin.hjsnd", &"lose": "res://assets/audio/sfx/bblose.hjsnd", &"grunt": "res://assets/audio/sfx/grunt1.hjsnd", &"button": "res://assets/audio/sfx/swish1.hjsnd", &"back": "res://assets/audio/sfx/rimout1.hjsnd", &"leaderboard_jingle": "res://assets/audio/sfx/top_ten_jingle.hjsnd"})
+music = "res://assets/audio/music/hphp1.hjsnd"

@@ -1,0 +1,174 @@
+# Pushing a version tag builds every platform (scripts/build_release.sh: Windows, Linux and
+# Web) and publishes them as that version's release. The tag must match the version in
+# Project Settings (application/config/version), e.g. for "1.0.0":
+#   git tag -a v1.0.0 -m "Hoop Jones remake 1.0.0"
+#   git push origin v1.0.0
+#
+# The "Run workflow" button on the Actions tab builds any branch without publishing: the builds
+# are attached to that run for a few days instead.
+#
+# The builds contain none of the original game's files: each player imports their own copy on
+# first launch. No secrets to set up: publishing uses the workflow's own GITHUB_TOKEN.
+
+name: Build
+
+# The title each run gets in the Actions list.
+run-name: >-
+  ${{ github.ref_type == 'tag' && format('Release {0}', github.ref_name)
+      || format('Build of {0} by {1}', github.ref_name, github.actor) }}
+
+on:
+  push:
+    tags: ["v*"]   # version releases (see the top)
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+
+# Nothing but the "Publish the release" step uses the job's token, and the checkout doesn't keep
+# it (persist-credentials: false). It may write contents only: tags and releases.
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.7.2"     # must match the editor exactly (Help > About)
+  GODOT_RELEASE: "stable"
+  PROJECT_DIR: "HoopJones"   # folder holding project.godot
+
+jobs:
+  build:
+    name: Build and publish every platform   # shown in the run view instead of "build"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45      # a stuck run gives up instead of using up the month's minutes
+    # One build of a tag or branch at a time; a second waits for the first.
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
+    steps:
+      # Actions are pinned to an exact commit (the tag is in the comment), so a moved or
+      # tampered tag upstream can't change what runs here. To update one, look up the new
+      # tag's commit on its GitHub releases page and replace both.
+      - name: Check out the repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Don't leave the token in .git/config, where later steps could read it.
+          persist-credentials: false
+
+      # Godot and its templates are large: download once, then reuse from the Actions cache.
+      - name: Restore cached Godot
+        id: godot-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/godot-ci
+          key: godot-${{ env.GODOT_VERSION }}-${{ env.GODOT_RELEASE }}-release-templates
+
+      - name: Download Godot and export templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          V="${GODOT_VERSION}-${GODOT_RELEASE}"
+          BASE="https://github.com/godotengine/godot/releases/download/${V}"
+          EDITOR="Godot_v${V}_linux.x86_64.zip"
+          TEMPLATES="Godot_v${V}_export_templates.tpz"
+          mkdir -p ~/godot-ci/templates
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o "$EDITOR" "${BASE}/${EDITOR}"
+          curl -fsSL --retry 3 -o "$TEMPLATES" "${BASE}/${TEMPLATES}"
+          # Check both downloads against the checksums Godot publishes with the release,
+          # so a broken or swapped download fails here instead of being cached.
+          curl -fsSL --retry 3 -o SHA512-SUMS.txt "${BASE}/SHA512-SUMS.txt"
+          grep -E "  (${EDITOR}|${TEMPLATES})\$" SHA512-SUMS.txt > sums.txt
+          test "$(wc -l < sums.txt)" -eq 2
+          sha512sum -c sums.txt
+          unzip -o -q "$EDITOR"
+          mv "Godot_v${V}_linux.x86_64" ~/godot-ci/godot
+          # Keep only the release templates the presets use (the full set is over a gigabyte):
+          # Windows and Linux for every CPU, and the web build without threads.
+          unzip -o -q -j "$TEMPLATES" 'templates/windows_release_*' 'templates/linux_release.*' \
+            'templates/web_nothreads_*' 'templates/version.txt' \
+            -d ~/godot-ci/templates
+          rm "$TEMPLATES" "$EDITOR" SHA512-SUMS.txt sums.txt
+
+      - name: Install Godot
+        run: |
+          set -euo pipefail
+          sudo install -m 755 ~/godot-ci/godot /usr/local/bin/godot
+          TPL="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.${GODOT_RELEASE}"
+          mkdir -p "$TPL"
+          cp ~/godot-ci/templates/* "$TPL/"
+          godot --version
+
+      # .godot/ is gitignored, so the import cache has to be built on a fresh checkout
+      # (like Unity regenerating its Library folder). Restoring the last run's copy first means
+      # Godot only re-imports what changed. The key is a hash of the whole project, so an exact
+      # match means nothing changed; otherwise the newest saved copy is used as a starting point.
+      - name: Restore cached import (.godot)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.PROJECT_DIR }}/.godot
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('HoopJones/**') }}
+          restore-keys: |
+            godot-import-${{ env.GODOT_VERSION }}-
+
+      - name: Import assets
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: godot --headless --import
+
+
+      # A quick check before building, with none of the original's files (a checkout has none):
+      # every script compiles, and the game starts without logging an error.
+      - name: Check the game starts
+        run: bash scripts/ci/check_game_starts.sh "$PROJECT_DIR"
+
+      # Writes this run's number, commit and time into the game (common/build_stamp.gd), which
+      # it writes to its log at start. Only this checkout's copy changes; the committed file keeps
+      # its "not a CI build" values.
+      - name: Stamp the build
+        run: |
+          set -euo pipefail
+          cat > "$PROJECT_DIR/common/build_stamp.gd" <<EOF
+          ## Written by the build workflow ("Stamp the build"). See build_info.gd.
+          const NUMBER := ${{ github.run_number }}
+          const COMMIT := "${GITHUB_SHA::7}"
+          const UNIX_TIME := $(date +%s)
+          EOF
+          cat "$PROJECT_DIR/common/build_stamp.gd"
+
+      # Exports every preset and packages each for download into build/release/, with
+      # SHA256SUMS.txt (see the script for the list). Output stays outside the Godot project,
+      # matching the local layout (and .gitignore).
+      - name: Build every platform
+        run: bash scripts/build_release.sh "$PROJECT_DIR" build
+
+      # A version tag publishes its release; a manual run publishes nothing, and the next step keeps
+      # its builds instead.
+      - name: Publish the release
+        id: publish
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+          RUN_NUMBER: ${{ github.run_number }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          VERSION=$(sed -n 's/^config\/version="\(.*\)"$/\1/p' "$PROJECT_DIR/project.godot")
+          if [ "$BRANCH" != "v$VERSION" ]; then
+            echo "::error::The tag $BRANCH doesn't match the project's version $VERSION (expected v$VERSION)."
+            exit 1
+          fi
+          NOTES=$(VERSION="$VERSION" bash scripts/ci/release_notes.sh)
+          # A re-run replaces the release's downloads; the tag stays where it was pushed.
+          gh release delete "$BRANCH" --yes 2>/dev/null || true
+          gh release create "$BRANCH" --verify-tag --title "Hoop Jones remake $VERSION" \
+            --notes "$NOTES" build/release/*
+          echo "published=true" >> "$GITHUB_OUTPUT"
+
+      # A manual run: all the downloads as one artifact of the run. Kept only a few days, since a
+      # private repo's artifact storage is small. The run number in the name
+      # keeps downloads from different runs apart.
+      - name: Upload the builds to the run
+        if: github.ref_type != 'tag'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: hoopjones-remake-builds-${{ github.run_number }}
+          path: build/release
+          if-no-files-found: error
+          retention-days: 3

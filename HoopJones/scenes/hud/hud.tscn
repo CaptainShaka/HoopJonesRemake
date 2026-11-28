@@ -1,0 +1,101 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scenes/hud/hud.gd" id="1_hud"]
+[ext_resource type="FontFile" path="res://assets/fonts/DSEG7Classic-Bold.ttf" id="2_dseg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/MISC1.hjtex" id="3_digits"]
+[ext_resource type="FontVariation" path="res://assets/fonts/bold.tres" id="4_bold"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_level"]
+font = ExtResource("4_bold")
+font_size = 12
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hi"]
+font = ExtResource("4_bold")
+font_size = 10
+font_color = Color(0.2117, 0, 0, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_score"]
+base_font = ExtResource("2_dseg")
+spacing_glyph = -2
+
+[sub_resource type="FontVariation" id="FontVariation_clock"]
+base_font = ExtResource("2_dseg")
+spacing_glyph = -1
+
+[sub_resource type="LabelSettings" id="LabelSettings_score"]
+font = SubResource("FontVariation_score")
+font_size = 21
+font_color = Color(0.973, 0.973, 0.125, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_score_unlit"]
+font = SubResource("FontVariation_score")
+font_size = 21
+font_color = Color(0, 0, 0, 0.1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 0.3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_clock"]
+font = SubResource("FontVariation_clock")
+font_size = 14
+font_color = Color(0.973, 0, 0, 1)
+
+[node name="Hud" type="Node2D"]
+script = ExtResource("1_hud")
+digit_strip = ExtResource("3_digits")
+
+[node name="LevelLabel" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 6.0
+offset_right = 105.0
+offset_bottom = 24.0
+text = "Level 1"
+label_settings = SubResource("LabelSettings_level")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreUnlit" type="Label" parent="."]
+offset_left = 136.45
+offset_top = 4.0
+offset_right = 200.45
+offset_bottom = 25.0
+scale = Vector2(0.9836, 1)
+text = "8888"
+label_settings = SubResource("LabelSettings_score_unlit")
+
+[node name="Score" type="Label" parent="."]
+offset_left = 136.45
+offset_top = 4.0
+offset_right = 200.45
+offset_bottom = 25.0
+scale = Vector2(0.9836, 1)
+text = "0000"
+label_settings = SubResource("LabelSettings_score")
+
+[node name="Clock" type="Label" parent="."]
+offset_left = 228.55
+offset_top = 5.5
+offset_right = 252.55
+offset_bottom = 19.5
+scale = Vector2(1.0476, 1)
+text = "30"
+label_settings = SubResource("LabelSettings_clock")
+
+[node name="HiScoreName" type="Label" parent="."]
+offset_left = 281.0
+offset_top = 5.5
+offset_right = 379.0
+offset_bottom = 15.5
+label_settings = SubResource("LabelSettings_hi")
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="HiScoreValue" type="Label" parent="."]
+offset_left = 281.0
+offset_top = 15.5
+offset_right = 379.0
+offset_bottom = 25.5
+label_settings = SubResource("LabelSettings_hi")
+horizontal_alignment = 1
+vertical_alignment = 1

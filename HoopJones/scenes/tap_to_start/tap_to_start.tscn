@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/tap_to_start/tap_to_start.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/loading_blank.hjtex" id="2_bg"]
+[ext_resource type="FontFile" path="res://assets/fonts/texgyreheros-regular.otf" id="3_font"]
+
+[sub_resource type="LabelSettings" id="LS_tap"]
+font = ExtResource("3_font")
+font_size = 19
+font_color = Color(1, 1, 1, 1)
+outline_size = 3
+outline_color = Color(0.6, 0.8, 1, 0.35)
+
+[node name="TapToStart" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 480.0
+offset_bottom = 320.0
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = ExtResource("2_bg")
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 0
+offset_left = 249.0
+offset_top = 188.0
+offset_right = 429.0
+offset_bottom = 213.0
+text = "TAP TO START"
+label_settings = SubResource("LS_tap")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,38 @@
+# Godot import cache and editor state (like Unity's Library/ and Temp/)
+.godot/
+
+# Export output (web, desktop, iOS Xcode projects)
+/build/
+/export/
+
+# Android build template, if ever installed
+/android/
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# The original game: never commit it (the game reads it from the player's own copy)
+*.ipa
+*.app/
+
+# Where the game looks for your copy of the original app when run from the editor
+/data/
+
+# What --portable writes next to the game (the repo root when run from the editor)
+/hoop_jones.cfg
+/original/
+
+# Downloads anywhere in the tree
+*.zip
+
+# Editor settings
+.vscode/
+
+# Local tools and your own copy of the game (e.g. the Godot editor binary, the .ipa)
+/docs/
+
+# Local notes and files from AI assistants, and a local agent's rules
+/Claude outputs/
+/AGENTS.md

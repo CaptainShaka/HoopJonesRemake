@@ -1,0 +1,211 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://original/boot/boot.gd" id="1_boot"]
+[ext_resource type="FontVariation" path="res://assets/fonts/bold_italic.tres" id="2_title"]
+[ext_resource type="FontFile" path="res://assets/fonts/texgyreheros-regular.otf" id="3_regular"]
+[ext_resource type="FontFile" path="res://assets/fonts/texgyreheros-bold.otf" id="4_bold"]
+
+[sub_resource type="Gradient" id="Gradient_bg"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.0627, 0.2118, 0.4314, 1, 0.0118, 0.0431, 0.1137, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bg"]
+gradient = SubResource("Gradient_bg")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary"]
+content_margin_left = 18.0
+content_margin_top = 7.0
+content_margin_right = 18.0
+content_margin_bottom = 7.0
+bg_color = Color(0.9333, 0.4667, 0.1294, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_primary_hover"]
+content_margin_left = 18.0
+content_margin_top = 7.0
+content_margin_right = 18.0
+content_margin_bottom = 7.0
+bg_color = Color(1, 0.5647, 0.2392, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_secondary"]
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+bg_color = Color(1, 1, 1, 0.08)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.35)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(1, 1, 1, 0.12)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_fill"]
+bg_color = Color(0.9333, 0.4667, 0.1294, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Boot" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_boot")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_bg")
+expand_mode = 1
+
+[node name="Center" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = 22.0
+offset_right = -36.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Center"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9216, 0.7608, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0.1294, 0.0196, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_title")
+theme_override_font_sizes/font_size = 36
+text = "HOOP JONES"
+horizontal_alignment = 1
+
+[node name="Intro" type="VBoxContainer" parent="Center"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Explain" type="Label" parent="Center/Intro"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(408, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8706, 0.902, 0.9608, 1)
+theme_override_fonts/font = ExtResource("3_regular")
+theme_override_font_sizes/font_size = 13
+text = "This remake uses the art and sounds of the original iPhone game, taken from your own copy. Put your Hoop Jones .ipa (or the HoopJones.app folder) in this folder, then press Try Again:"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+
+[node name="Folder" type="Label" parent="Center/Intro"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(408, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9216, 0.7608, 1)
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 12
+text = "data"
+horizontal_alignment = 1
+autowrap_mode = 1
+[node name="Primary" type="Button" parent="Center/Intro"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.8)
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_primary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_primary_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_primary")
+theme_override_styles/focus = SubResource("StyleBoxFlat_primary_hover")
+text = "Try Again"
+
+[node name="Secondary" type="Button" parent="Center/Intro"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.8706, 0.902, 0.9608, 1)
+theme_override_fonts/font = ExtResource("3_regular")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_secondary")
+theme_override_styles/hover = SubResource("StyleBoxFlat_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_secondary")
+theme_override_styles/focus = SubResource("StyleBoxFlat_secondary")
+text = "Open the data folder"
+
+[node name="DropHint" type="Label" parent="Center/Intro"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6588, 0.7647, 1)
+theme_override_fonts/font = ExtResource("3_regular")
+theme_override_font_sizes/font_size = 11
+text = "You can also drop it onto this window."
+horizontal_alignment = 1
+
+[node name="Error" type="Label" parent="Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(408, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.5765, 0.5255, 1)
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Working" type="VBoxContainer" parent="Center"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Bar" type="ProgressBar" parent="Center/Working"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 8)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bar_fill")
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="Status" type="Label" parent="Center/Working"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8706, 0.902, 0.9608, 1)
+theme_override_fonts/font = ExtResource("3_regular")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text_overrun_behavior = 3

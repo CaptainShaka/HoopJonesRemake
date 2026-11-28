@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/get_ready/get_ready.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/overlay/text_box.hjtex" id="2_panel"]
+[ext_resource type="FontVariation" path="res://assets/fonts/bold_italic.tres" id="3_font"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_needed"]
+font = ExtResource("3_font")
+font_size = 22
+font_color = Color(1, 0.5921, 0.2, 1)
+shadow_size = 0
+shadow_color = Color(0.1725, 0, 0, 1)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_get_ready"]
+font = ExtResource("3_font")
+font_size = 45
+font_color = Color(0.9725, 0.984, 0.843, 1)
+shadow_size = 0
+shadow_color = Color(0.06, 0.0509, 0.03529, 1)
+shadow_offset = Vector2(1, 4)
+
+[node name="GetReady" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Panel" type="Sprite2D" parent="."]
+position = Vector2(240, 185.5)
+scale = Vector2(1, 1.05078)
+texture = ExtResource("2_panel")
+
+[node name="Needed" type="Label" parent="."]
+offset_left = 35.0
+offset_top = 110.0
+offset_right = 445.0
+offset_bottom = 137.0
+text = "150 NEEDED FOR LEVEL 2"
+label_settings = SubResource("LabelSettings_needed")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GetReady" type="Label" parent="."]
+offset_left = 35.0
+offset_top = 132.0
+offset_right = 445.0
+offset_bottom = 176.0
+text = "GET READY!"
+label_settings = SubResource("LabelSettings_get_ready")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOver" type="Label" parent="."]
+visible = false
+offset_left = 35.0
+offset_top = 126.0
+offset_right = 445.0
+offset_bottom = 170.0
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_get_ready")
+horizontal_alignment = 1
+vertical_alignment = 1

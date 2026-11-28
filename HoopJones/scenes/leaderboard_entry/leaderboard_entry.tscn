@@ -1,0 +1,203 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scenes/leaderboard_entry/leaderboard_entry.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/animations/leaderboard_background.tres" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_megatouch1.hjtex" id="3_mt1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_megatouch2.hjtex" id="4_mt2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_flair.hjtex" id="5_flair"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_logo.hjtex" id="6_logo"]
+[ext_resource type="FontVariation" path="res://assets/fonts/bold_italic.tres" id="7_font"]
+[ext_resource type="FontVariation" path="res://assets/fonts/regular.tres" id="8_regular"]
+[ext_resource type="Script" path="res://scenes/ui/on_screen_keyboard.gd" id="9_keyboard"]
+[ext_resource type="Script" path="res://scenes/leaderboard_entry/name_bar_background.gd" id="11_bar"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("7_font")
+font_size = 24
+font_color = Color(0.035, 0.196, 0.369, 1)
+shadow_size = 0
+shadow_color = Color(0.761, 1, 1, 1)
+shadow_offset = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_big"]
+font = ExtResource("7_font")
+font_size = 40
+shadow_size = 0
+shadow_color = Color(0.035, 0.196, 0.369, 1)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_enter"]
+font = ExtResource("8_regular")
+font_size = 22
+font_color = Color(0.675, 0.675, 0.675, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0, -1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_placeholder"]
+font = ExtResource("8_regular")
+font_size = 12
+font_color = Color(0.702, 0.702, 0.702, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_field"]
+base_font = ExtResource("8_regular")
+spacing_top = -3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_field"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 3
+border_width_right = 1
+border_color = Color(0.616, 0.62, 0.62, 1)
+border_blend = true
+content_margin_top = 5.0
+content_margin_bottom = 3.0
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="LeaderboardEntry" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 480.0
+offset_bottom = 320.0
+script = ExtResource("1_script")
+
+[node name="Background" type="AnimatedSprite2D" parent="."]
+position = Vector2(240, 160)
+scale = Vector2(1.875, 1.25)
+sprite_frames = ExtResource("2_bg")
+
+[node name="MegatouchLogo" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 480.0
+offset_bottom = 320.0
+mouse_filter = 2
+
+[node name="Back" type="Sprite2D" parent="MegatouchLogo"]
+position = Vector2(83, 6)
+texture = ExtResource("4_mt2")
+centered = false
+
+[node name="Front" type="Sprite2D" parent="MegatouchLogo"]
+position = Vector2(64, -13)
+texture = ExtResource("3_mt1")
+centered = false
+
+[node name="Flair" type="Sprite2D" parent="."]
+position = Vector2(79, 87)
+texture = ExtResource("5_flair")
+centered = false
+
+[node name="HoopLogo" type="Sprite2D" parent="."]
+position = Vector2(147, 207)
+texture = ExtResource("6_logo")
+centered = false
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_top = 102.0
+offset_right = 480.0
+offset_bottom = 133.0
+text = "New Top 10 Score"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Place" type="Label" parent="."]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 121.0
+offset_right = 395.0
+offset_bottom = 168.0
+text = "6th"
+label_settings = SubResource("LabelSettings_big")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="."]
+layout_mode = 0
+offset_left = 121.0
+offset_top = 164.0
+offset_right = 359.0
+offset_bottom = 206.0
+text = "114"
+label_settings = SubResource("LabelSettings_big")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Blackout" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 320.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="NameBar" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_top = 85.0
+offset_right = 480.0
+offset_bottom = 150.0
+
+[node name="Bar" type="Control" parent="NameBar"]
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 49.0
+mouse_filter = 2
+script = ExtResource("11_bar")
+
+[node name="Label" type="Label" parent="NameBar"]
+layout_mode = 0
+offset_left = 151.5
+offset_top = -3.0
+offset_right = 331.5
+offset_bottom = 27.0
+text = "Enter Name"
+label_settings = SubResource("LabelSettings_enter")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Name" type="LineEdit" parent="NameBar"]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 33.0
+offset_right = 340.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/caret_color = Color(0.522, 0.624, 0.969, 1)
+theme_override_constants/caret_width = 3
+theme_override_fonts/font = SubResource("FontVariation_field")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_field")
+theme_override_styles/focus = SubResource("StyleBoxFlat_field")
+alignment = 1
+max_length = 12
+caret_blink = true
+caret_blink_interval = 0.5
+
+[node name="Placeholder" type="Label" parent="NameBar/Name"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+text = "PLAYER NAME"
+label_settings = SubResource("LabelSettings_placeholder")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Keyboard" type="Control" parent="." node_paths=PackedStringArray("target")]
+visible = false
+layout_mode = 0
+offset_top = 158.0
+offset_right = 480.0
+offset_bottom = 320.0
+script = ExtResource("9_keyboard")
+target = NodePath("../NameBar/Name")
+letter_font = ExtResource("8_regular")
+label_font = ExtResource("8_regular")

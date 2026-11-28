@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scenes/points_popup/points_popup.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/fonts/texgyreheros-bold.otf" id="2_font"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_pop"]
+font = ExtResource("2_font")
+font_size = 26
+shadow_size = 0
+shadow_color = Color(0.345, 0.184, 0.102, 1)
+shadow_offset = Vector2(2, 2)
+
+[node name="PointsPopup" type="Label"]
+offset_right = 20.0
+offset_bottom = 27.0
+text = "2"
+label_settings = SubResource("LabelSettings_pop")
+horizontal_alignment = 1
+script = ExtResource("1_script")

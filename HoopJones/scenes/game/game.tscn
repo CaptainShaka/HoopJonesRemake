@@ -1,0 +1,68 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/game.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/court/1BACK.hjtex" id="2_court"]
+[ext_resource type="PackedScene" path="res://scenes/hoop/hoop.tscn" id="3_hoop"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/hud/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/get_ready/get_ready.tscn" id="6_get_ready"]
+[ext_resource type="PackedScene" path="res://scenes/banner/banner.tscn" id="7_banner"]
+[ext_resource type="PackedScene" path="res://scenes/level_complete/level_complete.tscn" id="8_level_complete"]
+[ext_resource type="PackedScene" path="res://scenes/ui/alert_dialog.tscn" id="9_alert"]
+[ext_resource type="PackedScene" path="res://scenes/ball/ball.tscn" id="10_ball"]
+[ext_resource type="Texture2D" path="res://assets/sprites/court/2BACK.hjtex" id="11_court2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/court/3BACK.hjtex" id="12_court3"]
+
+[node name="Game" type="Node2D" node_paths=PackedStringArray("court", "hoop", "balls", "players", "hud", "get_ready", "banner", "level_complete", "alert")]
+script = ExtResource("1_script")
+court = NodePath("Court")
+hoop = NodePath("Hoop")
+balls = NodePath("Balls")
+players = [NodePath("Players/Player1"), NodePath("Players/Player2"), NodePath("Players/Player3"), NodePath("Players/Player4")]
+hud = NodePath("Hud")
+get_ready = NodePath("GetReady")
+banner = NodePath("Banner")
+level_complete = NodePath("LevelComplete")
+alert = NodePath("UI/AlertDialog")
+ball_scene = ExtResource("10_ball")
+courts = Array[Texture2D]([ExtResource("2_court"), ExtResource("11_court2"), ExtResource("12_court3")])
+
+[node name="Court" type="Sprite2D" parent="."]
+position = Vector2(240, 160)
+texture = ExtResource("2_court")
+
+[node name="Hoop" parent="." instance=ExtResource("3_hoop")]
+position = Vector2(240, 34)
+
+[node name="Balls" type="Node2D" parent="."]
+
+[node name="Players" type="Node2D" parent="."]
+
+[node name="Player1" parent="Players" instance=ExtResource("4_player")]
+position = Vector2(60, 250)
+shoot_action = &"shoot_1"
+
+[node name="Player2" parent="Players" instance=ExtResource("4_player")]
+position = Vector2(180, 250)
+shoot_action = &"shoot_2"
+
+[node name="Player3" parent="Players" instance=ExtResource("4_player")]
+position = Vector2(300, 250)
+shoot_action = &"shoot_3"
+
+[node name="Player4" parent="Players" instance=ExtResource("4_player")]
+position = Vector2(420, 250)
+shoot_action = &"shoot_4"
+
+[node name="Hud" parent="." instance=ExtResource("5_hud")]
+
+[node name="Banner" parent="." instance=ExtResource("7_banner")]
+
+[node name="LevelComplete" parent="." instance=ExtResource("8_level_complete")]
+
+[node name="GetReady" parent="." instance=ExtResource("6_get_ready")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+follow_viewport_enabled = true
+
+[node name="AlertDialog" parent="UI" instance=ExtResource("9_alert")]

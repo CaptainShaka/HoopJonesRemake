@@ -1,0 +1,70 @@
+[gd_resource type="SpriteFrames" load_steps=16 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_anim_000.hjtex" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_anim_001.hjtex" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_anim_002.hjtex" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_anim_003.hjtex" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_anim_004.hjtex" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_anim_005.hjtex" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_anim_006.hjtex" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_anim_007.hjtex" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_anim_008.hjtex" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_anim_009.hjtex" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_anim_010.hjtex" id="11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_anim_011.hjtex" id="12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_anim_012.hjtex" id="13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_anim_013.hjtex" id="14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/leaderboard/winner_anim_014.hjtex" id="15"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15")
+}],
+"loop": true,
+"name": &"default",
+"speed": 30.0
+}]

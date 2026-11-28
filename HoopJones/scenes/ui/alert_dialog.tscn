@@ -1,0 +1,212 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/alert_dialog.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/fonts/texgyreheros-bold.otf" id="2_bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/texgyreheros-regular.otf" id="3_regular"]
+[ext_resource type="Shader" path="res://scenes/ui/ios_face.gdshader" id="4_face"]
+[ext_resource type="Script" path="res://scenes/ui/ios_face.gd" id="5_face_script"]
+[ext_resource type="Shader" path="res://scenes/ui/ios_dim.gdshader" id="6_dim"]
+
+[sub_resource type="Gradient" id="Gradient_dim"]
+offsets = PackedFloat32Array(0, 0.241, 0.31, 0.379, 0.448, 0.517, 0.586, 0.655, 0.724, 0.793, 0.862, 0.931, 1)
+colors = PackedColorArray(0, 0, 0, 0.18, 0, 0, 0, 0.18, 0, 0, 0, 0.188, 0, 0, 0, 0.255, 0, 0, 0, 0.311, 0, 0, 0, 0.361, 0, 0, 0, 0.401, 0, 0, 0, 0.438, 0, 0, 0, 0.465, 0, 0, 0, 0.48, 0, 0, 0, 0.489, 0, 0, 0, 0.495, 0, 0, 0, 0.5)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dim"]
+gradient = SubResource("Gradient_dim")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dim"]
+shader = ExtResource("6_dim")
+shader_parameter/centre = Vector2(240, 156.5)
+shader_parameter/reach = 290.0
+shader_parameter/screen_size = Vector2(480, 320)
+shader_parameter/fall_off = SubResource("GradientTexture1D_dim")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_box"]
+resource_local_to_scene = true
+shader = ExtResource("4_face")
+shader_parameter/size = Vector2(276, 131)
+shader_parameter/radius = 8.0
+shader_parameter/border = 2.0
+shader_parameter/border_color = Color(1, 1, 1, 0.72)
+shader_parameter/band_height = 22.0
+shader_parameter/band_top = Color(0.545, 0.592, 0.675, 0.94)
+shader_parameter/band_bottom = Color(0.275, 0.322, 0.443, 0.94)
+shader_parameter/body_top = Color(0, 0.067, 0.263, 0.81)
+shader_parameter/body_bottom = Color(0, 0.067, 0.263, 0.81)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cancel"]
+resource_local_to_scene = true
+shader = ExtResource("4_face")
+shader_parameter/size = Vector2(127, 42)
+shader_parameter/radius = 4.0
+shader_parameter/border = 1.0
+shader_parameter/border_color = Color(0.086, 0.098, 0.137, 1)
+shader_parameter/band_height = 21.0
+shader_parameter/band_top = Color(0.506, 0.533, 0.612, 0.95)
+shader_parameter/band_bottom = Color(0.153, 0.204, 0.337, 0.95)
+shader_parameter/body_top = Color(0, 0.067, 0.235, 0.9)
+shader_parameter/body_bottom = Color(0.196, 0.227, 0.345, 0.9)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_default"]
+resource_local_to_scene = true
+shader = ExtResource("4_face")
+shader_parameter/size = Vector2(127, 42)
+shader_parameter/radius = 4.0
+shader_parameter/border = 1.0
+shader_parameter/border_color = Color(0.086, 0.098, 0.137, 1)
+shader_parameter/band_height = 21.0
+shader_parameter/band_top = Color(0.769, 0.780, 0.824, 0.97)
+shader_parameter/band_bottom = Color(0.388, 0.424, 0.522, 0.97)
+shader_parameter/body_top = Color(0.216, 0.271, 0.396, 0.92)
+shader_parameter/body_bottom = Color(0.451, 0.475, 0.541, 0.92)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_button"]
+content_margin_bottom = 2.0
+
+[sub_resource type="Theme" id="Theme_alert"]
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 0.5)
+Button/font_sizes/font_size = 18
+Button/fonts/font = ExtResource("2_bold")
+Button/styles/normal = SubResource("StyleBoxEmpty_button")
+Button/styles/hover = SubResource("StyleBoxEmpty_button")
+Button/styles/pressed = SubResource("StyleBoxEmpty_button")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_button")
+Button/styles/focus = SubResource("StyleBoxEmpty_button")
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_shadow_color = Color(0, 0, 0, 0.5)
+Label/constants/shadow_offset_x = 0
+Label/constants/shadow_offset_y = -1
+Label/fonts/font = ExtResource("3_regular")
+
+[node name="AlertDialog" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 480.0
+offset_bottom = 320.0
+theme = SubResource("Theme_alert")
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_dim")
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 320.0
+mouse_filter = 2
+
+[node name="Box" type="Control" parent="."]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 91.0
+offset_right = 378.0
+offset_bottom = 222.0
+mouse_filter = 2
+
+[node name="Face" type="ColorRect" parent="Box"]
+material = SubResource("ShaderMaterial_box")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_face_script")
+
+[node name="Title" type="Label" parent="Box"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 11.0
+offset_right = 268.0
+offset_bottom = 38.0
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 18
+text = "Quit Game"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="Box"]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 43.0
+offset_right = 268.0
+offset_bottom = 67.0
+theme_override_constants/line_spacing = -5
+theme_override_font_sizes/font_size = 16
+text = "Are you sure?"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Left" type="Button" parent="Box"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 81.0
+offset_right = 134.0
+offset_bottom = 123.0
+text = "No"
+
+[node name="Face" type="ColorRect" parent="Box/Left"]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_cancel")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_face_script")
+
+[node name="Etch" type="ColorRect" parent="Box/Left"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_right = -3.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.259, 0.310, 0.416, 1)
+
+[node name="Right" type="Button" parent="Box"]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 81.0
+offset_right = 269.0
+offset_bottom = 123.0
+text = "Yes"
+
+[node name="Face" type="ColorRect" parent="Box/Right"]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_default")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_face_script")
+
+[node name="Etch" type="ColorRect" parent="Box/Right"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_right = -3.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.259, 0.310, 0.416, 1)

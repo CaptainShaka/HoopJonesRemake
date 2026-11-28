@@ -1,0 +1,5 @@
+{
+	"source": "en.lproj/Localizable.strings",
+	"path": ["PREGAMEHELPIPHONE"],
+	"note": "Help & Options > How To Play. The same text is in MainMenu.nib."
+}

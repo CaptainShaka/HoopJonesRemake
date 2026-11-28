@@ -1,0 +1,20 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scenes/main/main.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/menu/menu.tscn" id="2_menu"]
+[ext_resource type="PackedScene" path="res://scenes/leaderboard_entry/leaderboard_entry.tscn" id="3_leaderboard_entry"]
+[ext_resource type="PackedScene" path="res://scenes/game/game.tscn" id="4_game"]
+[ext_resource type="PackedScene" path="res://scenes/tap_to_start/tap_to_start.tscn" id="5_tap"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_script")
+game_scene = ExtResource("4_game")
+
+[node name="GameHolder" type="Node2D" parent="."]
+
+[node name="Menu" parent="." instance=ExtResource("2_menu")]
+process_mode = 3
+
+[node name="LeaderboardEntry" parent="." instance=ExtResource("3_leaderboard_entry")]
+
+[node name="TapToStart" parent="." instance=ExtResource("5_tap")]

@@ -1,0 +1,65 @@
+[gd_resource type="SpriteFrames" load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/ballov1/BALLOV-1_0000.hjtex" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ballov1/BALLOV-1_0001.hjtex" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ballov1/BALLOV-1_0002.hjtex" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ballov2/BALLOV-2_0000.hjtex" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ballov2/BALLOV-2_0001.hjtex" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ballov2/BALLOV-2_0002.hjtex" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ballov3/BALLOV-3_0000.hjtex" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ballov3/BALLOV-3_0001.hjtex" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ballov3/BALLOV-3_0002.hjtex" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ballov3/BALLOV-3_0003.hjtex" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ballov3/BALLOV-3_0004.hjtex" id="11"]
+
+[resource]
+animations = [
+{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}],
+"loop": false,
+"name": &"round1",
+"speed": 18.518518
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}],
+"loop": false,
+"name": &"round2",
+"speed": 18.518518
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11")
+}],
+"loop": false,
+"name": &"round3",
+"speed": 18.518518
+}]

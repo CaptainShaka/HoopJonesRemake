@@ -1,0 +1,7 @@
+{
+	"source": "en.lproj/MainMenu.nib",
+	"path": ["$objects", 731, "NS.string"],
+	"tidy": true,
+	"replace": [["Lead Malcolm", "Lead\nMalcolm"]],
+	"note": "Help & Options > Game Credits: the credits text view's string in the nib's keyed archive (object 731). tidy drops the stray spaces, tabs and line separators the nib has; the replace keeps this name on its own line, as the remake has always shown it (the nib has it on the same line as the title)."
+}

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/animations/ball_frames.tres" id="1_frames"]
+[ext_resource type="Script" path="res://scenes/ball/ball.gd" id="2_script"]
+
+[node name="Ball" type="AnimatedSprite2D"]
+sprite_frames = ExtResource("1_frames")
+animation = &"round1"
+script = ExtResource("2_script")

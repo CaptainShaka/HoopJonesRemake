@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/level_complete/level_complete.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/animations/win_level_frames.tres" id="2_flame"]
+[ext_resource type="FontVariation" path="res://assets/fonts/bold_italic.tres" id="3_font"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_complete"]
+font = ExtResource("3_font")
+font_size = 30
+font_color = Color(1, 0.878, 0.478, 1)
+shadow_size = 0
+shadow_color = Color(0.06, 0.0509, 0.03529, 1)
+shadow_offset = Vector2(1, 4)
+
+[node name="LevelComplete" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Flame" type="AnimatedSprite2D" parent="."]
+position = Vector2(245.5, 124)
+scale = Vector2(0.98696, 1.00405)
+sprite_frames = ExtResource("2_flame")
+animation = &"flame"
+
+[node name="Text" type="Label" parent="."]
+offset_left = 35.0
+offset_top = 156.0
+offset_right = 445.0
+offset_bottom = 200.0
+text = "LEVEL COMPLETE"
+label_settings = SubResource("LabelSettings_complete")
+horizontal_alignment = 1
+vertical_alignment = 1

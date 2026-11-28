@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/animations/player_frames.tres" id="1_frames"]
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="2_script"]
+
+[node name="Player" type="AnimatedSprite2D"]
+sprite_frames = ExtResource("1_frames")
+animation = &"shoot"
+script = ExtResource("2_script")
+
+[node name="TapArea" type="ReferenceRect" parent="."]
+offset_left = -55.0
+offset_top = -30.0
+offset_right = 55.0
+offset_bottom = 70.0
+mouse_filter = 2

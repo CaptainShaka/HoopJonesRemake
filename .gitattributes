@@ -1,0 +1,13 @@
+# Normalize line endings (Godot's own default for new projects)
+* text=auto eol=lf
+
+# Binary files: never touch line endings, never try to diff or merge them as text.
+*.png binary
+*.jpg binary
+*.wav binary
+*.ogg binary
+*.mp4 binary
+*.ttf binary
+*.otf binary
+*.ipa binary
+*.zip binary
